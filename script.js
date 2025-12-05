@@ -14,26 +14,33 @@ button.addEventListener("click", (event) => {
 
   if (username.value.trim() === "") {
     userError.textContent = "please fill in this section";
+    return;
   } else if (username.value.length < 5) {
     userError.textContent = "Too short";
+    return;
   } else if (username.value.length > 10) {
     userError.textContent = "Too long";
+    return;
   } else {
     userError.textContent = "";
   }
 
   if (email.value.trim() === "") {
     mailError.textContent = "please fill in this section";
+    return;
   } else if (!email.value.endsWith("@gmail.com")) {
     mailError.textContent = "invalid mail";
+    return;
   } else {
     mailError.textContent = "";
   }
 
   if (password.value.trim() === "") {
     passwordError.textContent = "please fill in this section";
+    return;
   } else if (password.value.length < 6) {
     passwordError.textContent = "password must be at least 6 characters";
+    return;
   } else {
     passwordError.textContent = "";
   }
@@ -68,7 +75,7 @@ button.addEventListener("click", (event) => {
   };
 
   users.push(newUser);
-  localStorage.setItem("currentUser", JSON.stringify(newUser));
+  localStorage.setItem("users", JSON.stringify(users));
   localStorage.setItem("currentUser", username.value);
   localStorage.setItem("status", "signup");
 

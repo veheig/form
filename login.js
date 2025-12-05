@@ -1,20 +1,20 @@
 const loginBtn = document.querySelector("button");
-const loginUsername = document.getElementById("username");
+const loginEmail = document.getElementById("email");
 const loginPassword = document.getElementById("password");
 const loginError = document.querySelector(".login-error");
 
 loginBtn.addEventListener("click", (e) => {
   let users = JSON.parse(localStorage.getItem("users")) || [];
 
-  let userFound = users.find((user) => user.username === loginUsername.value);
+  let userFound = users.find((user) => user.email === loginEmail.value);
 
   if (!userFound) {
-    loginError.textContent = "incorrect password or username";
+    loginError.textContent = "Email not found";
     return;
   }
 
   if (userFound.password !== loginPassword.value) {
-    loginError.textContent = "incorrect password or username";
+    loginError.textContent = "incorrect password or Email";
     return;
   }
 
